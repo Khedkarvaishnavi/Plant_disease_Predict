@@ -1,0 +1,93 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Disease Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        input[type="file"] {
+            margin: 20px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-radius: 8px;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌿 Plant Disease Detection</h1>
+    <p>Upload Tomato Leaf Image to Detect Disease</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Predict Disease</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>🦠 Disease: {{prediction}}</h3>
+        <h3>📊 Confidence: {{confidence}}%</h3>
+        <h3>💊 Treatment: {{treatment}}</h3>
+        <img src="{{image}}" width="250">
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p>Plant Disease Detection System</p>
+    </div>
+</div>
+
+</body>
+</html>
